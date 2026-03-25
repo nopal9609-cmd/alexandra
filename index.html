@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Babyyy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Nunito:wght@300;400;600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- MAGICAL BACKGROUND -->
+    <div class="magical-background">
+        <div class="sky-gradient"></div>
+        <div class="sky-glow glow-1"></div>
+        <div class="sky-glow glow-2"></div>
+        <div class="sky-glow glow-3"></div>
+
+        <!-- Background Clouds -->
+        <div class="clouds-layer bg-clouds">
+            <div class="cloud cloud-lg"></div>
+            <div class="cloud cloud-xl"></div>
+            <div class="cloud cloud-lg"></div>
+            <div class="cloud cloud-md"></div>
+        </div>
+
+        <!-- Stars -->
+        <canvas id="starCanvas"></canvas>
+
+        <!-- Particles -->
+        <div class="particle-field" id="particleField"></div>
+
+        <!-- Mid Clouds -->
+        <div class="clouds-layer mid-clouds">
+            <div class="cloud cloud-md"></div>
+            <div class="cloud cloud-lg"></div>
+            <div class="cloud cloud-md"></div>
+        </div>
+
+        <!-- Foreground Clouds -->
+        <div class="clouds-layer fg-clouds">
+            <div class="cloud cloud-md"></div>
+            <div class="cloud cloud-lg"></div>
+            <div class="cloud cloud-md"></div>
+        </div>
+
+        <div class="floating-bg" id="floatingBg"></div>
+        <div class="vignette"></div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <!-- SCENE 0: OPENING -->
+        <section class="scene scene-0 active" id="scene0">
+            <div class="scene-content">
+                <!-- Cinnamoroll -->
+                <div class="mascot-container" id="mascotMain">
+                    <div class="mascot-glow"></div>
+                    <div class="mascot">
+                        <div class="head">
+                            <div class="ears">
+                                <div class="ear left"></div>
+                                <div class="ear right"></div>
+                            </div>
+                            <div class="face">
+                                <div class="eyes">
+                                    <div class="eye">
+                                        <div class="pupil"></div>
+                                        <div class="shine"></div>
+                                    </div>
+                                    <div class="eye">
+                                        <div class="pupil"></div>
+                                        <div class="shine"></div>
+                                    </div>
+                                </div>
+                                <div class="nose"></div>
+                                <div class="mouth"></div>
+                            </div>
+                        </div>
+                        <div class="body"></div>
+                        <div class="cheeks">
+                            <div class="cheek"></div>
+                            <div class="cheek"></div>
+                        </div>
+                        <div class="tail"></div>
+                    </div>
+                </div>
+
+                <!-- Gift Box -->
+                <div class="gift-wrapper">
+                    <div class="gift-box" id="giftBox">
+                        <div class="box-top" id="boxTop">
+                            <div class="flap left"></div>
+                            <div class="flap right"></div>
+                        </div>
+                        <div class="box-body"></div>
+                        <div class="ribbon horizontal"></div>
+                        <div class="ribbon vertical"></div>
+                        <div class="bow"></div>
+                    </div>
+                    <div class="box-glow"></div>
+                </div>
+
+                <p class="opening-text">Click the gift to reveal your surprise 💝</p>
+                <div class="floating-hearts" id="floatingHearts0"></div>
+                <div class="floating-sparkles" id="floatingSparkles0"></div>
+            </div>
+        </section>
+
+        <!-- SCENE 1: WELCOME -->
+        <section class="scene scene-1" id="scene1">
+            <div class="scene-content welcome-content">
+                <div class="content-card glass-panel">
+                    <h1 class="title-main glow-text">
+                        Happy Birthday
+                        <span class="heart-emoji">💖</span>
+                        My Love
+                    </h1>
+
+                    <p class="subtitle">HALOOO SAYAANGGGG!!</p>
+
+                    <div class="message-box">
+                        <p id="welcomeMessage"></p>
+                    </div>
+
+                    <div class="hearts-display"></div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="nav-buttons">
+                        <button class="nav-btn next-btn" onclick="nextScene()">
+                            <span class="btn-text">Continue</span>
+                            <span class="btn-icon">➜</span>
+                            <div class="btn-glow"></div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="confetti-box" id="confetti1"></div>
+        </section>
+
+        <!-- SCENE 2: LOVE LETTER -->
+        <section class="scene scene-2" id="scene2">
+            <div class="scene-content letter-content">
+                <div class="letter-card glass-panel">
+                    <h2 class="letter-title glow-text">A letter from my heart, buat yang suka kesal.</h2>
+
+                    <div class="letter-body">
+                        <p class="letter-para" id="letterPara1"></p>
+                        <p class="letter-para" id="letterPara2"></p>
+                        <p class="letter-para" id="letterPara3"></p>
+                        <p class="letter-para" id="letterPara4"></p>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="nav-buttons">
+                        <button class="nav-btn back-btn" onclick="previousScene()">
+                            <span class="btn-icon">⬅️</span>
+                            <span class="btn-text">Back</span>
+                            <div class="btn-glow"></div>
+                        </button>
+                        <button class="nav-btn next-btn" onclick="nextScene()">
+                            <span class="btn-text">Memories</span>
+                            <span class="btn-icon">➜</span>
+                            <div class="btn-glow"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cake -->
+                <div class="cake-container" id="cakeDecor">
+                    <div class="cake">
+                        <div class="cake-layer bottom"></div>
+                        <div class="cake-layer middle"></div>
+                        <div class="cake-layer top"></div>
+                        <div class="candle">
+                            <div class="flame"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="confetti-box" id="confetti2"></div>
+                <div class="balloons-box" id="balloonsBox"></div>
+                <div class="sparkles-box" id="sparklesBox"></div>
+            </div>
+        </section>
+
+        <!-- SCENE 3: GALLERY -->
+        <section class="scene scene-3" id="scene3">
+            <div class="scene-content gallery-content">
+                <h2 class="gallery-title glow-text">GF +1!!</h2>
+                <p class="gallery-subtitle">You are my favorite person in every universe.</p>
+
+                <div class="gallery-heart glass-panel" id="galleryHeart"></div>
+
+                <p class="gallery-quote">Forever grateful for every moment with you.</p>
+
+                <!-- Navigation Buttons -->
+                <div class="nav-buttons">
+                    <button class="nav-btn back-btn" onclick="previousScene()">
+                        <span class="btn-icon">⬅️</span>
+                        <span class="btn-text">Back</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+            </div>
+            <div class="sparkles-box gallery-sparkles"></div>
+        </section>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+        <button class="control-btn music-btn" id="musicBtn" title="Toggle Music">🔊</button>
+        <button class="control-btn replay-btn" id="replayBtn" title="Replay">🔄</button>
+    </div>
+
+    <!-- NAVIGATION DOTS -->
+    <div class="nav-dots">
+        <div class="dot dot-0 active" onclick="goToScene(0)"></div>
+        <div class="dot dot-1" onclick="goToScene(1)"></div>
+        <div class="dot dot-2" onclick="goToScene(2)"></div>
+        <div class="dot dot-3" onclick="goToScene(3)"></div>
+    </div>
+
+    <!-- AUDIO -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
